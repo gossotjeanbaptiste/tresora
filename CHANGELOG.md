@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Ajouté
+- Ajout et modification d'une opération : case « Débit en attente ». La synchro ou un relevé la décoche quand la banque a débité l'opération, jusqu'à 10 jours après, sans la proposer une 2e fois.
+
 ## 1.4.0 — 2026-12-27
 
 ### Ajouté

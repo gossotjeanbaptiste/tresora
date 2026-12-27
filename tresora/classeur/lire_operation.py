@@ -10,9 +10,14 @@ def lire_operation(form, annee, prevu_manuel):
     compte = form.get("compte")
     if compte not in classeur.COMPTES:
         raise classeur.ErreurClasseur("Choisis un compte dans la liste.")
+    remarque = (form.get("remarque") or "").strip()[:200]
+    if form.get("attente") == "on":  # gardé dans la remarque : Excel compte aussi les paiements en attente d'après elle
+        if form.get("sens") == "rentree":
+            raise classeur.ErreurClasseur("Une rentrée ne peut pas être un débit en attente : décoche la case.")
+        remarque = ", ".join(filter(None, ("En attente de débit", classeur._sans_attente(remarque))))
     op = {"date": d, "compte": compte, "libelle": libelle, "categorie": (form.get("categorie") or "").strip(),
           "montant": montant if form.get("sens") == "rentree" else -montant,
-          "remarque": (form.get("remarque") or "").strip()[:200], "maman": form.get("maman") == "on"}
+          "remarque": remarque, "maman": form.get("maman") == "on"}
     if prevu_manuel:
         op["prevu_saisi"] = form.get("prevu") if form.get("prevu") in ("Oui", "Non", "Probable") else "Non"
     return op

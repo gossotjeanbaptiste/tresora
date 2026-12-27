@@ -42,6 +42,7 @@ def modifier(ligne):
         "date": ancienne["date"].isoformat() if ancienne["date"] else "", "compte": ancienne["compte"],
         "libelle": ancienne["libelle"], "categorie": "" if ancienne["categorie"] == "Sans catégorie" else ancienne["categorie"],
         "sens": "rentree" if ancienne["montant"] > 0 else "depense", "montant": f"{abs(ancienne['montant']):.2f}".replace(".", ","),
-        "remarque": ancienne["remarque"], "maman": "on" if ancienne["maman"] else "", "prevu": ancienne["prevu_saisi"] or "Non"}
+        "remarque": classeur._sans_attente(ancienne["remarque"]), "attente": "on" if classeur._en_attente(ancienne) else "",
+        "maman": "on" if ancienne["maman"] else "", "prevu": ancienne["prevu_saisi"] or "Non"}
     return render_template("modifier.html", op=ancienne, v=v, empreinte=appli.empreinte(ancienne),
                            autre=classeur.partenaire(c, ligne) if ancienne["virement"] else None, **appli.contexte_formulaire(c))
