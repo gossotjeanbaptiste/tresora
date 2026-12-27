@@ -30,7 +30,7 @@ VERROU_ECRITURE = threading.Lock()  # une requête qui modifie à la fois : pas 
 
 
 VERROU_CONFIG = threading.RLock()  # config.json : ni lu pendant son remplacement, ni deux écritures mêlées
-MINUTERIE = {"oubli": None}  # oublie la clé bancaire après INACTIVITE, même si plus aucune page n'est demandée
+MINUTERIE = {"oubli": None}  # oublie les clés après INACTIVITE, même si plus aucune page n'est demandée
 PERIODES = {"1m": ("1 mois", 30), "3m": ("3 mois", 91), "6m": ("6 mois", 182), "an": ("Année", None)}
 
 
@@ -46,6 +46,8 @@ from .ouvrir import ouvrir  # noqa: E402,F401
 from .jeton_csrf import jeton_csrf  # noqa: E402,F401
 from .connecte import connecte  # noqa: E402,F401
 from .maintenant import maintenant  # noqa: E402,F401
+from ._ouvrir_coffre import _ouvrir_coffre  # noqa: E402,F401
+from ._oublier_cles import _oublier_cles  # noqa: E402,F401
 from ._programmer_oubli import _programmer_oubli  # noqa: E402,F401
 from .verrouiller_inactif import verrouiller_inactif  # noqa: E402,F401
 from .exiger_connexion import exiger_connexion  # noqa: E402,F401
@@ -83,6 +85,7 @@ from .empreinte import empreinte  # noqa: E402,F401
 from .recevoir_plan import recevoir_plan  # noqa: E402,F401
 from .fichier import fichier  # noqa: E402,F401
 from .telecharger import telecharger  # noqa: E402,F401
+from .restaurer import restaurer  # noqa: E402,F401
 from .regler_proche import regler_proche  # noqa: E402,F401
 from .retour_banque import retour_banque  # noqa: E402,F401
 from .page_banques import page_banques  # noqa: E402,F401

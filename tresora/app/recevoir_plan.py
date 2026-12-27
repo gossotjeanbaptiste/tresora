@@ -14,8 +14,9 @@ def recevoir_plan(envoi, cible):
         envoi.save(tmp)
         Classeur(tmp)  # un fichier illisible ne remplace rien
         if cible.exists():
-            classeur.sauvegarder(cible, appli.SAUVEGARDES)
-        classeur.remplacer(tmp, cible)
+            classeur.remplacer(tmp, cible, appli.SAUVEGARDES)
+        else:
+            os.replace(tmp, cible)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)

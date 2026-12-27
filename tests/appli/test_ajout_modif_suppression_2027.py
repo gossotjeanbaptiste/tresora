@@ -21,7 +21,7 @@ def test_ajout_modif_suppression_2027(f27, tmp_path):
     # formules de tableau recopiées, listes déroulantes remises (dont les catégories)
     assert str(c.ws.cell(r1, 2).value).startswith("=IF(") and str(c.ws.cell(r1, 8).value).startswith("=IF(")
     assert any("Par catégorie" in (d.formula1 or "") for d in c.ws.data_validations.dataValidation)
-    assert len(list((tmp_path / "sauv").glob("*.xlsx"))) == 1
+    assert len(list((tmp_path / "sauv").iterdir())) == 1
 
     ligne = next(o["ligne"] for o in classeur.operations(c) if o["libelle"] == "McDonald's")
     classeur.modifier(c, ligne, op(montant=-20.0))

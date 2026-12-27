@@ -16,7 +16,7 @@ Read and edit the yearly financial plan without opening Excel: see balances per 
 ## Capabilities and Constraints
 - Works on the user's own `Plan Financier Janvier decembre AAAA.xlsx`; the user picks the file on the "Fichier" page. There is no default file.
 - Accounts: Compte courant, Livret jeune, Livret A.
-- Before every write, a copy goes to `sauvegardes/` (the last 20 kept). A write is refused if the operation changed since the page was loaded, or if the file is open in Excel.
+- Before every write, an encrypted copy goes to `sauvegardes/` (one per plan, restorable from the Fichier page). A write is refused if the operation changed since the page was loaded, or if the file is open in Excel.
 - Local only: listens on 127.0.0.1, CSRF token on every form, no network traffic.
 
 ## Brand Commitments

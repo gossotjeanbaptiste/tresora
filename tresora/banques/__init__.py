@@ -25,8 +25,10 @@ _BRUIT = {"carte", "cb", "prlv", "prelevement", "vir", "virement", "sepa", "paie
 # une fonction par fichier ; ré-exportées ici : appeler et remplacer (tests) par banques.nom
 from .ErreurBanque import ErreurBanque  # noqa: E402,F401
 from .PeriodeRefusee import PeriodeRefusee  # noqa: E402,F401
+from ._lire_etat import _lire_etat  # noqa: E402,F401
 from .charger import charger  # noqa: E402,F401
 from .enregistrer import enregistrer  # noqa: E402,F401
+from .reprendre_etat import reprendre_etat  # noqa: E402,F401
 from .cle_enregistree import cle_enregistree  # noqa: E402,F401
 from ._charger_cle import _charger_cle  # noqa: E402,F401
 from .chiffrer_cle import chiffrer_cle  # noqa: E402,F401

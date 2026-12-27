@@ -1,3 +1,4 @@
+from flask import flash
 from flask import redirect
 from flask import render_template
 from flask import request
@@ -8,6 +9,7 @@ from werkzeug.security import generate_password_hash
 import secrets
 import time
 
+from tresora import banques
 import tresora.app as appli
 
 
@@ -33,6 +35,10 @@ def connexion():
             session.clear()  # nouvelle session : un ancien cookie ne sert à rien après la connexion
             session["connecte"] = True
             session["vu"] = appli.maintenant()
+            appli._ouvrir_coffre(mdp)
+            if not banques.reprendre_etat(appli.BANQUES):
+                flash("Les données bancaires étaient protégées par un autre mot de passe : elles sont mises de côté dans le dossier « banques ». "
+                      "Relie ta banque à nouveau.", "erreur")
             return redirect(url_for("accueil"))
     return render_template("connexion.html", premier=not empreinte_mdp, erreur=erreur,
                            csrf=session.setdefault("csrf", secrets.token_hex(16)))

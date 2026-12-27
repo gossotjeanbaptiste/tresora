@@ -1,3 +1,5 @@
+import os
+
 import pytest
 
 from tresora import classeur
@@ -10,8 +12,12 @@ def test_fichier_ouvert_dans_excel(f27, tmp_path, monkeypatch):
     c = Classeur(f27)
     classeur.ajouter(c, op())
 
-    def refus(*a):
-        raise PermissionError
+    vrai = os.replace
+
+    def refus(a, b):
+        if b == f27:
+            raise PermissionError
+        vrai(a, b)
 
     monkeypatch.setattr("os.replace", refus)
     with pytest.raises(ErreurClasseur, match="ouvert dans Excel"):

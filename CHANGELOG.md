@@ -5,6 +5,20 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## 1.4.0 — 2026-12-27
+
+### Ajouté
+- Page Fichier : « Restaurer la sauvegarde » revient à la version d'avant la dernière modification. Restaurer une 2e fois annule.
+
+### Changé
+- Une seule sauvegarde par plan, au lieu de 20. À la première modification, les anciennes sauvegardes en clair de ce plan sont supprimées.
+- Une écriture refusée (plan ouvert dans Excel) ne touche plus à la sauvegarde.
+
+### Sécurité
+- La sauvegarde du plan est chiffrée avec ton mot de passe de connexion.
+- Les données bancaires (`banques/etat.json` : comptes, soldes, opérations synchronisées) sont chiffrées avec ton mot de passe de connexion. Le fichier déjà là est chiffré à la première connexion, sans rien perdre.
+- Verrouiller Trésora dans un navigateur le verrouille aussi dans les autres.
+
 ## 1.3.3 — 2026-12-27
 
 ### Corrigé
