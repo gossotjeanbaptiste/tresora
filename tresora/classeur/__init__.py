@@ -36,9 +36,11 @@ from .categories import categories  # noqa: E402,F401
 from .annee import annee  # noqa: E402,F401
 from ._prevus import _prevus  # noqa: E402,F401
 from ._en_attente import _en_attente  # noqa: E402,F401
+from ._sans_attente import _sans_attente  # noqa: E402,F401
 from ._debites import _debites  # noqa: E402,F401
 from .noter_soldes import noter_soldes  # noqa: E402,F401
 from ._suivre_soldes import _suivre_soldes  # noqa: E402,F401
+from .debiter import debiter  # noqa: E402,F401
 from ._point import _point  # noqa: E402,F401
 from ._lie import _lie  # noqa: E402,F401
 from .departs_synthese import departs_synthese  # noqa: E402,F401

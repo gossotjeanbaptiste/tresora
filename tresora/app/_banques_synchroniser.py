@@ -39,9 +39,11 @@ def _banques_synchroniser():
         # 7 jours pour les opérations passées en retard, et les 3 jours où trier() peut les confondre avec une plus ancienne
         reprises[str(an)] = (date.today() - timedelta(days=10)).isoformat()
     candidats, attente, debitees, disparues = banques.suivre_attente(etat, candidats, {c["plan"] for c in relies.values()})
-    ajoutes, deja, hors = banques.trier(candidats, etat, classeur.operations(c), an)
+    c = Classeur(c.chemin)  # relu : la synchro a pu durer, et le plan changer pendant ce temps
+    ops = classeur.operations(c)
+    ajoutes, deja, hors = banques.trier(candidats, etat, ops, an)
     banques.enregistrer(appli.BANQUES, etat)
-    avertissement = appli._noter_soldes_banque(etat, relies)
+    avertissement = appli._noter_soldes_banque(c, ops, etat, relies)
     return (f"Synchro faite : {ajoutes} nouvelle{appli._pluriel(ajoutes)} à valider, {deja} déjà dans le plan"
             + (f", {attente} en attente de débit" if attente else "")
             + (f", {debitees} débitée{appli._pluriel(debitees)} depuis" if debitees else "")
