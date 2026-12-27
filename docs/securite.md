@@ -29,6 +29,7 @@ Les tests de sécurité sont dans `tests/securite/`, un par fichier. Chaque poin
 - Jeton CSRF sur tous les formulaires : toutes les routes POST le refusent s'il manque.
 - Clé privée Enable Banking chiffrée sur le disque (PKCS#8, mot de passe d'au moins 8 caractères). Déchiffrée seulement en mémoire, et oubliée au verrouillage et à l'arrêt.
 - `banques/etat.json` (comptes reliés, soldes, historique, opérations à valider) chiffré sur le disque (Fernet, clé tirée du mot de passe de connexion par `scrypt`). La clé ne vit qu'en mémoire et est oubliée au verrouillage ; sans elle, Trésora refuse de lire ou d'écrire ce fichier. Mot de passe changé : l'ancien fichier est mis de côté, pas effacé.
+- Sauvegarde du plan chiffrée avec la même clé. Trésora verrouillé, ni sauvegarde ni écriture du plan.
 - Retour de la banque vérifié par un `state` aléatoire, à usage unique.
 - Les textes venus de la banque ou des relevés sont échappés dans les pages : pas d'injection HTML.
 - Formules du plan évaluées sans `eval` (arbre syntaxique, opérations `+ - * /` seulement).
@@ -38,6 +39,6 @@ Les tests de sécurité sont dans `tests/securite/`, un par fichier. Chaque poin
 
 ## Restant, à décider
 
-- **Les plans Excel et leurs sauvegardes sont en clair sur le disque**, avec toutes les opérations. Trésora ne peut pas les chiffrer sans empêcher Excel de les ouvrir : c'est au disque de le faire (BitLocker, surtout sur un SSD externe).
+- **Les plans Excel sont en clair sur le disque**, avec toutes les opérations. Trésora ne peut pas les chiffrer sans empêcher Excel de les ouvrir : c'est au disque de le faire (BitLocker, surtout sur un SSD externe).
 - **Dépendances non figées** (`flask>=3`, etc.) et actions GitHub référencées par leur tag (`@v7`), pas par leur empreinte. Une version piégée d'une bibliothèque ou d'une action entrerait dans l'installeur. Proposition : figer les versions (`requirements.txt` avec `==` et des empreintes) et les actions par SHA.
 - **Installeur non signé** : Windows affiche « éditeur inconnu ». Rien ne prouve qu'un .msi vient bien de toi. Le fichier `.sha256` publié avec chaque version permet de vérifier l'installeur téléchargé.

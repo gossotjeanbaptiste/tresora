@@ -20,5 +20,6 @@ def test_envoyer_le_meme_nom_garde_l_ancien(plan, client):
     assert copie.read_bytes() == modifie  # un fichier abîmé ne remplace rien
     envoyer(origine)
     assert copie.read_bytes() == origine
-    assert classeur.sauvegardes(appli.SAUVEGARDES, "Budget")[-1].read_bytes() == modifie
+    classeur.restaurer(copie, appli.SAUVEGARDES)
+    assert copie.read_bytes() == modifie
     assert [f.name for f in appli.FICHIERS.iterdir()] == ["Budget.xlsx"]  # pas de fichier temporaire oublié

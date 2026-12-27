@@ -35,7 +35,8 @@ def connexion():
             session.clear()  # nouvelle session : un ancien cookie ne sert à rien après la connexion
             session["connecte"] = True
             session["vu"] = appli.maintenant()
-            if not banques.ouvrir_etat(appli.BANQUES, mdp):
+            appli._ouvrir_coffre(mdp)
+            if not banques.reprendre_etat(appli.BANQUES):
                 flash("Les données bancaires étaient protégées par un autre mot de passe : elles sont mises de côté dans le dossier « banques ». "
                       "Relie ta banque à nouveau.", "erreur")
             return redirect(url_for("accueil"))
