@@ -17,7 +17,7 @@ def _banques_attente():
         ops = classeur.operations(c) if (c := appli.ouvrir()) else []
         for p in lot:
             propre = {k: v for k, v in p.items() if k not in ("attente", "disparue")}
-            etat["a_valider"].append(propre | {"venait_attente": True, "categorie": banques.deviner_livret(p["libelle"], p["compte"])
+            etat["a_valider"].append(propre | {"venait_attente": True, "categorie": banques.deviner_livret(p["libelle"], p["compte"], ops)
                                                or banques.deviner_categorie(p["libelle"], ops)})
         message = f"{n} opération{s} passée{s} en débitée{s} : à valider ci-dessous."
     else:
