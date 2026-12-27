@@ -8,5 +8,5 @@ import tresora.app as appli
 @appli.app.post("/deconnexion")
 def deconnexion():
     session.clear()
-    appli.CLE["pem"] = ""  # verrouiller Trésora verrouille aussi la clé bancaire
+    appli._oublier_cles()  # verrouiller Trésora verrouille aussi les données bancaires
     return redirect(url_for("connexion"))
