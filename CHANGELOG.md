@@ -5,6 +5,10 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Sécurité
+- Les données bancaires (`banques/etat.json` : comptes, soldes, opérations synchronisées) sont chiffrées avec ton mot de passe de connexion. Le fichier déjà là est chiffré à la première connexion, sans rien perdre.
+- Verrouiller Trésora dans un navigateur le verrouille aussi dans les autres.
+
 ## 1.3.3 — 2026-12-27
 
 ### Corrigé

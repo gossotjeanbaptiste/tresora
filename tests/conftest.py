@@ -4,8 +4,10 @@ import sys
 from pathlib import Path
 
 import pytest
+from cryptography.fernet import Fernet
 
 import tresora.app as appli
+from tresora import banques
 
 sys.path.insert(0, str(Path(__file__).parent))
 from aides import F2026, F2027, copie, plan_essai  # noqa: E402
@@ -24,6 +26,7 @@ def dossiers_isoles(tmp_path, monkeypatch):
     (tmp_path / "donnees").mkdir()
     monkeypatch.setattr(appli, "DONNEES", tmp_path / "donnees")
     monkeypatch.setattr(appli, "CLE", {"pem": ""})
+    monkeypatch.setattr(banques, "COFFRE", {"cle": Fernet.generate_key(), "sel": "00"})  # comme après une connexion
     monkeypatch.setattr("time.sleep", lambda s: None)  # le délai après un mauvais mot de passe
     if appli.VERROU_ECRITURE.locked():
         raise AssertionError("le verrou d'écriture est resté pris par un test précédent")

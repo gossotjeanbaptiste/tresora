@@ -32,9 +32,9 @@ python -m pytest -k appli  # un sous-ensemble
 - `licences/polices/` : licence OFL de la police Space Grotesk (`web/static/SpaceGrotesk.ttf`), utilisée pour le nom sur le logo et l'écran d'ouverture.
 - `.github/` : `workflows/tests.yml` (tests à chaque envoi) et `readme/logo.png` (logo avec le nom).
 - `Lancer Trésora.bat` : installe les dépendances manquantes puis lance l'appli.
-- Non versionnés : les `.xlsx`, `sauvegardes/`, `fichiers/` (fichiers chargés depuis la page Fichier), `banques/` (identifiant Enable Banking, clé privée chiffrée, comptes reliés, opérations à valider) et `config.json`.
+- Non versionnés : les `.xlsx`, `sauvegardes/`, `fichiers/` (fichiers chargés depuis la page Fichier), `banques/` (identifiant Enable Banking, clé privée chiffrée, et `etat.json` chiffré : comptes reliés, opérations à valider) et `config.json`.
 - Connexion : mot de passe gardé en empreinte (`werkzeug.security`) dans `config.json` ; toute page passe par `/connexion`. Les tests entrent sans mot de passe (`tests/conftest.py`), sauf ceux marqués `sans_connexion_auto`. `web/static/intro.css` est écrite à la main (hors Tailwind).
-- Internet : seule la page Banques en utilise, vers `api.enablebanking.com`, et seulement sur un clic. La clé déchiffrée ne vit qu'en mémoire.
+- Internet : seule la page Banques en utilise, vers `api.enablebanking.com`, et seulement sur un clic. La clé déchiffrée ne vit qu'en mémoire, comme celle de `etat.json` (`banques.COFFRE`, tirée du mot de passe à la connexion).
 
 ## Règles de code
 
