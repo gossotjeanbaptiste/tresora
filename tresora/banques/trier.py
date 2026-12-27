@@ -4,7 +4,8 @@ from tresora import banques
 
 
 def trier(candidats, etat, ops_plan, annee):
-    """Ajoute à « à valider » ce qui est nouveau ; renvoie (ajoutés, déjà dans le plan, hors de l'année)."""
+    """Ajoute à « à valider » ce qui est nouveau ; renvoie (ajoutés, déjà dans le plan, hors de l'année).
+    Une opération du plan retrouvée à la banque reçoit « debitee »."""
     vus = set(etat["vus"]) | {a["cle"] for a in etat["a_valider"]}
     # chaque opération du plan ne peut couvrir qu'un seul candidat ; ±3 jours car la banque passe souvent l'opération plus tard
     libres = [o for o in ops_plan if o["date"]]
@@ -15,12 +16,14 @@ def trier(candidats, etat, ops_plan, annee):
         if c["cle"] in vus:
             if c["cle"] in etat["vus"] and (pareil := banques._pareilles(c, d, libres)):
                 libres.remove(pareil[0])
+                pareil[0]["debitee"] = True
             continue
         if d.year != annee:
             hors += 1
             continue
         if pareil := banques._pareilles(c, d, libres):
             libres.remove(pareil[0])
+            pareil[0]["debitee"] = True
             deja += 1
             etat["vus"].append(c["cle"])
             continue

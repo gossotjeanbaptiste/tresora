@@ -15,7 +15,10 @@ def _banques_releve():
         raise banques.ErreurBanque("Choisis le compte du plan concerné par ce relevé.")
     c = Classeur(appli.fichier_actuel())
     etat = banques.charger(appli.BANQUES)
-    ajoutes, deja, hors = banques.trier(banques.lire_releve(envoi.filename, envoi.read(), compte), etat, classeur.operations(c), classeur.annee(c))
+    ops = classeur.operations(c)
+    ajoutes, deja, hors = banques.trier(banques.lire_releve(envoi.filename, envoi.read(), compte), etat, ops, classeur.annee(c))
+    if classeur.debiter(c, ops):
+        classeur.enregistrer(c, appli.SAUVEGARDES)  # avant l'état : si l'écriture échoue, le même relevé peut être renvoyé
     banques.enregistrer(appli.BANQUES, etat)
     return (f"Relevé lu : {ajoutes} nouvelle{'s' if ajoutes > 1 else ''} à valider, {deja} déjà dans le plan"
             + (f", {hors} hors de {classeur.annee(c)} ignorée{'s' if hors > 1 else ''}." if hors else "."))
