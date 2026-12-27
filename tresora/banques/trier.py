@@ -24,7 +24,7 @@ def trier(candidats, etat, ops_plan, annee):
             deja += 1
             etat["vus"].append(c["cle"])
             continue
-        etat["a_valider"].append({**c, "categorie": banques.deviner_livret(c["libelle"], c["compte"]) or banques.deviner_categorie(c["libelle"], ops_plan)})
+        etat["a_valider"].append({**c, "categorie": banques.deviner_livret(c["libelle"], c["compte"], ops_plan) or banques.deviner_categorie(c["libelle"], ops_plan)})
         vus.add(c["cle"])
         ajoutes += 1
     del etat["vus"][:-5000]  # la mémoire des opérations déjà vues ne grossit pas sans fin

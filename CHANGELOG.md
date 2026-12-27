@@ -5,6 +5,9 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+### Corrigé
+- Synchro et relevés : un virement reçu d'un livret, que la banque affiche seulement au nom du titulaire, est proposé comme virement avec ce livret (d'après le dernier virement au même libellé), au lieu d'argent reçu d'un proche.
+
 ## 1.3.2 — 2026-12-24
 
 ### Corrigé
