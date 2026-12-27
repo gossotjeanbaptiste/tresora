@@ -5,6 +5,8 @@ Les changements pas encore publiés vont dans « Non publié ».
 
 ## Non publié
 
+## 1.4.0 — 2026-12-27
+
 ### Ajouté
 - Page Fichier : « Restaurer la sauvegarde » revient à la version d'avant la dernière modification. Restaurer une 2e fois annule.
 
