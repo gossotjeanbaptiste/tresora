@@ -8,8 +8,14 @@
 <section class="md:col-span-2 xl:col-span-1 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
   <h2 class="font-semibold mb-1">Fichier utilisé</h2>
   <p class="text-sm break-all {{ 'text-zinc-700 dark:text-zinc-300' if existe else 'text-amber-800 dark:text-amber-300' }}">{% if chemin %}{{ chemin }}{% if not existe %} : introuvable{% endif %}{% else %}Aucun plan choisi{% endif %}</p>
-  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">L'appli modifie directement ce fichier. Avant chaque modification, elle garde une copie dans le dossier « sauvegardes » de l'appli ({{ nb_sauvegardes }} pour l'instant, 20 au plus).</p>
-  {% if existe %}<a href="{{ url_for('telecharger') }}" class="inline-block mt-3 rounded-lg border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800">Télécharger une copie</a>{% endif %}
+  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">L'appli modifie directement ce fichier. Avant chaque modification, elle garde la version d'avant : une seule sauvegarde, chiffrée avec ton mot de passe{% if sauvegarde %} (la dernière : {{ sauvegarde.strftime('%d/%m/%Y à %H:%M') }}){% endif %}.</p>
+  {% if existe %}{% set bouton2 = "inline-block rounded-lg border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800" %}
+  <div class="flex flex-wrap gap-3 mt-3">
+    <a href="{{ url_for('telecharger') }}" class="{{ bouton2 }}">Télécharger une copie</a>
+    {% if sauvegarde %}<form method="post" action="{{ url_for('restaurer') }}" data-question="Revenir à la version d'avant la dernière modification ? Les opérations de la banque validées depuis ne seront pas proposées à nouveau." onsubmit="return confirm(this.dataset.question)">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="{{ bouton2 }}">Restaurer la sauvegarde</button></form>{% endif %}
+  </div>{% endif %}
 </section>
   <section class="rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
     <h2 class="font-semibold mb-3">Ouvrir un fichier de mon PC</h2>

@@ -1,8 +1,8 @@
-from tresora import banques
+from tresora import coffre
 import tresora.app as appli
 
 
 def _oublier_cles():
-    """Verrouillage : la clé bancaire et celle de etat.json quittent la mémoire."""
+    """Verrouillage : la clé bancaire et celle du coffre quittent la mémoire."""
     appli.CLE["pem"] = ""
-    banques.COFFRE["cle"] = b""
+    coffre.COFFRE["cle"] = b""

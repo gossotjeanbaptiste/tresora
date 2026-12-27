@@ -3,6 +3,7 @@ from flask import redirect
 from flask import render_template
 from flask import request
 from flask import url_for
+from datetime import datetime
 from pathlib import Path
 from werkzeug.utils import secure_filename
 
@@ -35,5 +36,6 @@ def fichier():
         except ErreurClasseur as e:
             flash(str(e), "erreur")
     actuel = appli.fichier_actuel()
-    nb = len(classeur.sauvegardes(appli.SAUVEGARDES, actuel.stem)) if actuel else 0
-    return render_template("fichier.html", chemin=actuel, existe=bool(actuel and actuel.is_file()), nb_sauvegardes=nb)
+    f = classeur.sauvegarde(appli.SAUVEGARDES, actuel) if actuel else None
+    quand = datetime.fromtimestamp(f.stat().st_mtime) if f and f.is_file() else None
+    return render_template("fichier.html", chemin=actuel, existe=bool(actuel and actuel.is_file()), sauvegarde=quand)

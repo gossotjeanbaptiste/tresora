@@ -30,9 +30,9 @@ def test_synchro_note_le_solde_de_la_banque(tmp_path, client, monkeypatch):
     assert len(cles) == 2
     client.post("/banques/valider", data={"csrf": client.jeton, "action": "ajouter", "choix": cles})
     assert solde() == 397.0  # les deux sont dans le plan
-    sauvegardes = len(list(appli.SAUVEGARDES.iterdir()))
+    sauvegarde = classeur.sauvegarde(appli.SAUVEGARDES, plan).read_bytes()
     synchro()
-    assert solde() == 397.0 and len(list(appli.SAUVEGARDES.iterdir())) == sauvegardes  # rien à changer : le plan n'est pas réécrit
+    assert solde() == 397.0 and classeur.sauvegarde(appli.SAUVEGARDES, plan).read_bytes() == sauvegarde  # rien à changer : le plan n'est pas réécrit
 
     monkeypatch.setattr(banques, "solde", lambda *a: None)  # la banque ne donne pas de solde
     synchro()
